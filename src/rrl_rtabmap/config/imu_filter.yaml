@@ -1,0 +1,27 @@
+# IMU Filter Madgwick Parameters
+# For WIT CMP10 IMU
+
+imu_filter_madgwick:
+  ros__parameters:
+    use_mag: false  # Set to true if magnetometer is calibrated
+    use_magnetic_field_msg: false
+    world_frame: "enu"  # East-North-Up coordinate frame
+    publish_tf: false  # We handle TF separately
+    
+    # Madgwick filter gain (higher = faster convergence, more noise)
+    gain: 0.1
+    
+    # Gyroscope drift compensation
+    zeta: 0.0
+    
+    # Orientation covariance (for kalman filters)
+    orientation_stddev: 0.01
+    
+    # Remove gravitational acceleration from linear acceleration
+    remove_gravity_vector: true
+    
+    # Stationary detection (helps with drift when not moving)
+    stationary_zgyro_threshold: 0.01
+    
+    # Input topics
+    # The IMU publishes to /imu/data from wit_ros2_imu

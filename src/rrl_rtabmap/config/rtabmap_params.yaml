@@ -1,0 +1,130 @@
+# RTAB-Map Parameters for 3D Mapping
+# Optimized for: RealSense D435i + RPLidar A3 + WIT IMU + RF2O Odometry
+
+rtabmap:
+  ros__parameters:
+    # Frame Configuration
+    frame_id: "base_link"
+    odom_frame_id: "odom"
+    map_frame_id: "map"
+    
+    # Subscription Topics
+    subscribe_depth: true
+    subscribe_rgb: true
+    subscribe_scan: true
+    subscribe_odom_info: false
+    
+    # Approximate sync is important when sensors have different rates
+    approx_sync: true
+    approx_sync_max_interval: 0.05  # 50ms tolerance
+    
+    # Queue sizes for synchronization
+    queue_size: 30
+    
+    # Database
+    database_path: "~/.ros/rtabmap.db"
+    
+    # ============================================
+    # RTAB-Map Core Parameters
+    # ============================================
+    
+    # Detection rate (Hz) - how often to try loop closure
+    Rtabmap/DetectionRate: "2.0"
+    
+    # Publish 3D map
+    Rtabmap/PublishRAMUsage: "true"
+    
+    # Memory management
+    Rtabmap/MemoryThr: "0"  # 0 = no limit, adjust if RAM is limited
+    Rtabmap/TimeThr: "0.0"  # Time threshold for image processing
+    
+    # ============================================
+    # Visual Odometry (Backup - primary is RF2O)
+    # ============================================
+    Odom/Strategy: "0"  # 0=Frame-to-Map, 1=Frame-to-Frame
+    Odom/ResetCountdown: "0"
+    Odom/GuessMotion: "true"
+    
+    # ============================================
+    # Feature Detection (for loop closure)
+    # ============================================
+    # GFTT/BRIEF is faster and good for indoor
+    Kp/DetectorStrategy: "6"  # 6=GFTT/BRIEF
+    Kp/MaxFeatures: "500"
+    Kp/MaxDepth: "8.0"  # Max depth for features (meters)
+    Kp/MinDepth: "0.3"  # Min depth for features (meters)
+    
+    # ============================================
+    # Loop Closure Detection
+    # ============================================
+    Vis/MinInliers: "15"
+    Vis/InlierDistance: "0.1"
+    Vis/MaxDepth: "8.0"
+    
+    # ============================================
+    # Optimizer (for graph optimization)
+    # ============================================
+    Optimizer/Strategy: "1"  # 1=g2o, 2=GTSAM
+    Optimizer/Iterations: "20"
+    Optimizer/Slam2D: "false"  # 3D SLAM
+    Optimizer/VarianceIgnored: "false"
+    
+    # ============================================
+    # ICP Parameters (for laser scan matching)
+    # ============================================
+    Icp/Strategy: "1"  # 1=libpointmatcher
+    Icp/MaxCorrespondenceDistance: "0.15"
+    Icp/MaxTranslation: "0.5"
+    Icp/MaxRotation: "0.78"  # ~45 degrees
+    Icp/VoxelSize: "0.05"
+    Icp/DownsamplingStep: "1"
+    Icp/PointToPlane: "true"
+    Icp/PointToPlaneK: "20"
+    Icp/PointToPlaneRadius: "0.0"
+    Icp/Iterations: "30"
+    Icp/Epsilon: "0.001"
+    
+    # ============================================
+    # Registration (sensor fusion)
+    # ============================================
+    Reg/Strategy: "1"  # 0=Vis, 1=ICP, 2=Vis+ICP
+    Reg/Force3DoF: "false"  # false for 3D mapping
+    
+    # ============================================
+    # Grid Map (2D occupancy grid from 3D)
+    # ============================================
+    Grid/Sensor: "1"  # 0=laser, 1=depth, 2=both
+    Grid/CellSize: "0.05"  # 5cm resolution
+    Grid/RangeMin: "0.3"
+    Grid/RangeMax: "8.0"
+    Grid/ClusterRadius: "0.1"
+    Grid/MinClusterSize: "3"
+    Grid/MaxObstacleHeight: "2.0"
+    Grid/MinGroundHeight: "0.02"
+    Grid/MaxGroundHeight: "0.1"
+    Grid/NormalsSegmentation: "true"
+    Grid/RayTracing: "true"
+    Grid/3D: "true"  # Enable 3D grid/point cloud map
+    Grid/GroundIsObstacle: "false"
+    
+    # ============================================
+    # Memory Management
+    # ============================================
+    Mem/RehearsalSimilarity: "0.6"
+    Mem/NotLinkedNodesKept: "false"
+    Mem/ImagePreDecimation: "1"
+    Mem/ImagePostDecimation: "1"
+    Mem/DepthAsMask: "true"
+    
+    # ============================================
+    # RGB-D Processing
+    # ============================================
+    RGBD/NeighborLinkRefining: "true"
+    RGBD/ProximityBySpace: "true"
+    RGBD/ProximityByTime: "false"
+    RGBD/ProximityPathMaxNeighbors: "10"
+    RGBD/AngularUpdate: "0.1"  # ~6 degrees
+    RGBD/LinearUpdate: "0.1"  # 10cm
+    RGBD/OptimizeFromGraphEnd: "false"
+    RGBD/OptimizeMaxError: "3.0"
+    RGBD/CreateOccupancyGrid: "true"

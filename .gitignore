@@ -1,0 +1,49 @@
+# =========================
+# ROS 2 Workspace (colcon)
+# =========================
+build/
+install/
+log/
+
+# =========================
+# ROS / Python junk
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# =========================
+# Editor / IDE
+# =========================
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# =========================
+# OS junk
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Temporary / backup files
+# =========================
+*~
+*.swp
+*.tmp
+
+# =========================
+# Colcon / ROS logs
+# =========================
+.colcon/
+*.log
+
+# =========================
+# Optional: datasets / bags
+# (uncomment if needed)
+# =========================
+# *.bag
+# *.db3

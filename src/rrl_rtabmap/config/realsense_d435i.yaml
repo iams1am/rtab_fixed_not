@@ -1,0 +1,74 @@
+# RealSense D435i Camera Parameters
+# Optimized for RTAB-Map 3D SLAM
+
+camera:
+  camera:
+    ros__parameters:
+      # Serial number (leave empty for auto-detect)
+      serial_no: ""
+      
+      # Camera positioning
+      camera_name: "camera"
+      
+      # Enable streams
+      enable_color: true
+      enable_depth: true
+      enable_infra1: false
+      enable_infra2: false
+      enable_gyro: true
+      enable_accel: true
+      
+      # Unite IMU method for synchronized IMU
+      unite_imu_method: 2  # 0=none, 1=copy, 2=linear_interpolation
+      
+      # Resolution and FPS for depth
+      depth_module.depth_profile: "640x480x30"
+      
+      # Resolution and FPS for color
+      rgb_camera.color_profile: "640x480x30"
+      
+      # Align depth to color (important for RTAB-Map)
+      align_depth.enable: true
+      
+      # Point cloud
+      pointcloud.enable: false  # RTAB-Map creates its own
+      
+      # Frame IDs (match URDF)
+      base_frame_id: "camera_link"
+      depth_optical_frame_id: "camera_depth_optical_frame"
+      color_optical_frame_id: "camera_color_optical_frame"
+      
+      # TF publishing
+      publish_tf: true
+      tf_publish_rate: 0.0  # 0 = publish once
+      
+      # Depth processing
+      depth_module.emitter_enabled: 1
+      depth_module.laser_power: 150
+      
+      # Hole filling (helps with depth gaps)
+      depth_module.hole_filling: 1
+      
+      # Temporal filter (smooths depth over time)
+      temporal_filter.enable: true
+      
+      # Spatial filter (smooths depth spatially)
+      spatial_filter.enable: true
+      
+      # Decimation filter (can reduce resolution for performance)
+      decimation_filter.enable: false
+      
+      # Disparity to depth
+      disparity_filter.enable: false
+      
+      # Clip distance (meters)
+      clip_distance: 8.0
+      
+      # Allow no texture streams
+      allow_no_texture_points: false
+      
+      # Initial reset (helps with first frame issues)
+      initial_reset: true
+      
+      # Diagnostics
+      diagnostics_period: 1.0
